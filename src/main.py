@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import math
 
 
 def to_binary_array(file_path: str) -> list[int]:
@@ -8,11 +9,17 @@ def to_binary_array(file_path: str) -> list[int]:
 
 
 def to_grayscale_image(data: list[int]):
-    matrix = np.array(data, dtype=np.uint8).reshape(2, 3)
-    plt.imshow(matrix, cmap="gray", vmin=0, vmax=255)
+    length = len(data)
+    width = 512
+    height = math.ceil(length / width)
+
+    padding = height * width - length
+    data = data + [0] * padding
+    image_array = np.array(data, dtype=np.uint8).reshape(height, width)
+    plt.imshow(image_array, cmap="gray", vmin=0, vmax=255)
     plt.show()
 
 
 if __name__ == "__main__":
-    print(to_binary_array(r"src\test.txt"))
-    to_grayscale_image([0, 50, 100, 150, 200, 255])
+    print(to_binary_array(r"Malware_samples\Hex2dec.exe"))
+    to_grayscale_image(to_binary_array(r"Malware_samples\Hex2dec.exe"))
